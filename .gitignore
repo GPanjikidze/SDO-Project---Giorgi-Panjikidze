@@ -1,0 +1,12 @@
+# Build output
+crack
+*.o
+test-results.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
