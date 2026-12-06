@@ -6,6 +6,9 @@
  * Core idea (exponential growth):
  *   combinations = charset_size ^ length
  * Every extra character multiplies the work by charset_size.
+ *
+ * Probability idea (like the blackjack odds from class):
+ *   chance of success in one hour = guesses in one hour / combinations
  */
 
 #include <errno.h>
@@ -108,6 +111,14 @@ static void format_time(long double seconds, char *buffer, size_t size) {
     snprintf(buffer, size, "less than 1 second");
 }
 
+static const char *rating(long double average_seconds) {
+    if (average_seconds < 60.0L) return "VERY WEAK";
+    if (average_seconds < 86400.0L) return "WEAK";
+    if (average_seconds < SECONDS_PER_YEAR) return "MODERATE";
+    if (average_seconds < 1000.0L * SECONDS_PER_YEAR) return "STRONG";
+    return "VERY STRONG";
+}
+
 int main(int argc, char *argv[]) {
     if (argc != 4) {
         fprintf(stderr,
@@ -144,6 +155,10 @@ int main(int argc, char *argv[]) {
 
     long double worst = combos / rate;
     long double average = worst / 2.0L; /* on average you find it halfway */
+    long double guesses_per_hour = rate * 3600.0L;
+    long double chance = (guesses_per_hour >= combos)
+                             ? 100.0L
+                             : 100.0L * guesses_per_hour / combos;
 
     char worst_text[64];
     char average_text[64];
@@ -158,5 +173,7 @@ int main(int argc, char *argv[]) {
     }
     printf("Worst case: %s\n", worst_text);
     printf("Average: %s\n", average_text);
+    printf("Chance in 1 hour: %.3Lg%%\n", chance);
+    printf("Rating: %s\n", rating(average));
     return 0;
 }
