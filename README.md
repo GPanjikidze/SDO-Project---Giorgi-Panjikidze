@@ -34,6 +34,7 @@ Arguments: `<charset_size> <length> <guesses_per_second>`. Invalid input prints 
 | --- | --- |
 | `crack.c` | The calculation (C) |
 | `Dockerfile` | Multi-stage build: compile in `gcc`, run in a tiny `scratch` image as a non-root user |
+| `Job.yaml`, `Job-bad.yaml`, `CronJob.yaml` | Kubernetes: good Job, failing Job, scheduled Job |
 | `test.sh` | Tests for the program|
 | `.gitignore` | Ignores build output |
 
@@ -59,3 +60,22 @@ docker build --build-arg VERSION=1.1 -t crack:1.1 .
 docker inspect crack:1.1                      # find the version label
 bash test.sh                                  # all tests must pass
 ```
+
+## Level 2 - Kubernetes (minikube, Docker Desktop or kind)
+
+```
+minikube start --driver=docker
+minikube image load crack:1.0         # kind: kind load docker-image crack:1.0
+kubectl apply -f Job.yaml
+kubectl logs job/crack-job
+kubectl apply -f Job-bad.yaml
+kubectl get jobs                      # crack-bad-job shows Failed
+kubectl logs job/crack-bad-job
+kubectl apply -f CronJob.yaml
+kubectl create job crack-manual --from=cronjob/crack-cron
+kubectl logs job/crack-manual
+kubectl delete -f Job.yaml -f Job-bad.yaml -f CronJob.yaml
+kubectl delete job crack-manual
+```
+
+A Job cannot be edited after it is created: to change its `args`, delete it and apply it again.

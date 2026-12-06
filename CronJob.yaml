@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: crack-cron
+spec:
+  schedule: "*/10 * * * *"   # every 10 minutes
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: crack
+              image: crack:1.0
+              imagePullPolicy: IfNotPresent
+              args: ["94", "12", "1000000"]

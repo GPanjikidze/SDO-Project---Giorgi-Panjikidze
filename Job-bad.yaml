@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: crack-bad-job
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: crack
+          image: crack:1.0
+          imagePullPolicy: IfNotPresent
+          # "abc" is not a number, so crack exits with an error
+          args: ["abc", "8", "100"]
