@@ -36,7 +36,9 @@ Arguments: `<charset_size> <length> <guesses_per_second>`. Invalid input prints 
 | `Dockerfile` | Multi-stage build: compile in `gcc`, run in a tiny `scratch` image as a non-root user |
 | `Job.yaml`, `Job-bad.yaml`, `CronJob.yaml` | Kubernetes: good Job, failing Job, scheduled Job |
 | `.github/workflows/ci.yml` | Pipeline: `lint`, `build-and-test`, `kubernetes-test`, `publish` |
-| `test.sh` | Tests for the program|
+| `.github/workflows/ci-website.yml` | Pipeline that tests the website |
+| `server.py`, `index.html` | Website; the server runs the Docker image and returns its output |
+| `test.sh`, `test-web.sh` | Tests for the program and for the website |
 | `.gitignore` | Ignores build output |
 
 ## Level 0 - Git
@@ -89,3 +91,20 @@ The workflows are already in `.github/workflows/`. Push to `main` and open the *
 2. `build-and-test` - builds the image, runs `test.sh`, uploads `test-results.txt` as the `build-output` artifact
 3. `kubernetes-test` - starts a kind cluster, the good Job must succeed and the bad Job must fail
 4. `publish` - on `main` only, pushes the image to the GitHub **Packages** section (`ghcr.io`)
+
+## Level 4 - Website
+
+```
+docker build -t crack:1.0 .
+python3 server.py                     # open http://localhost:8000
+sh test-web.sh                        # in a second terminal
+```
+
+No Docker? Compile locally and point the server at the binary:
+
+```
+gcc -O2 -o crack crack.c -lm
+CRACK_CMD=./crack python3 server.py
+```
+
+The error text for bad input (for example `abc`) comes from `crack.c`.

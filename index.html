@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Password Cracking Time Calculator</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 2em auto; }
+  </style>
+</head>
+<body>
+  <h1>Password Cracking Time Calculator</h1>
+  <p>How long would it take to guess a password by trying every combination?</p>
+
+  <form action="/calculate" method="get">
+    <p>
+      Number of possible characters:<br>
+      <input id="charset" name="charset" value="36">
+    </p>
+    <p>
+      Password length:<br>
+      <input id="length" name="length" value="8">
+    </p>
+    <p>
+      Guesses per second:<br>
+      <input id="rate" name="rate" value="10000000000">
+    </p>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <h3>Hints</h3>
+  <ul>
+    <li>Possible characters: 10 = digits, 26 = lowercase letters, 36 = lowercase letters + digits, 62 = all letters + digits, 94 = letters + digits + symbols</li>
+    <li>Guesses per second: 100 = online login, 10000 = slow hash, 10000000000 = fast GPU attack</li>
+  </ul>
+</body>
+</html>
