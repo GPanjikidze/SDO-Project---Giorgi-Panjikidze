@@ -44,6 +44,8 @@ jobs:
         run: docker build -t crack:1.0 .
       - name: Start a local Kubernetes cluster (kind)
         uses: helm/kind-action@v1
+        with:
+          cluster_name: kind
       - name: Load the image into the cluster
         run: kind load docker-image crack:1.0
       - name: Good job must succeed
