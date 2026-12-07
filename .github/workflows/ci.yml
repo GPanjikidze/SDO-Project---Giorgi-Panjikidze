@@ -12,7 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Compile C with strict warnings
-        run: gcc -Wall -Wextra -Werror -fsyntax-only crack.c
+        run: |
+          gcc -Wall -Wextra -Werror -fsyntax-only crack.c
+          gcc -Wall -Wextra -Werror -fsyntax-only test_crack.c
       - name: Check shell scripts and Python syntax
         run: |
           bash -n test.sh
@@ -24,16 +26,23 @@ jobs:
     needs: lint
     steps:
       - uses: actions/checkout@v4
+      - name: Run the C unit tests
+        run: |
+          set -o pipefail
+          gcc -Wall -Wextra -Werror -o test_crack test_crack.c -lm
+          ./test_crack | tee unit-results.txt
       - name: Build the Docker image
         run: docker build -t crack:1.0 .
-      - name: Run the tests
+      - name: Run the tests against the Docker image
         run: bash test.sh
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-output
-          path: test-results.txt
+          path: |
+            unit-results.txt
+            test-results.txt
 
   kubernetes-test:
     runs-on: ubuntu-latest

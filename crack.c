@@ -119,6 +119,7 @@ static const char *rating(long double average_seconds) {
     return "VERY STRONG";
 }
 
+#ifndef UNIT_TEST /* test_crack.c defines this to reuse the functions above */
 int main(int argc, char *argv[]) {
     if (argc != 4) {
         fprintf(stderr,
@@ -177,3 +178,4 @@ int main(int argc, char *argv[]) {
     printf("Rating: %s\n", rating(average));
     return 0;
 }
+#endif /* UNIT_TEST */

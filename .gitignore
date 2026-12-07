@@ -10,3 +10,5 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
+test_crack
+unit-results.txt
