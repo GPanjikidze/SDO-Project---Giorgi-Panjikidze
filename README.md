@@ -35,6 +35,7 @@ Arguments: `<charset_size> <length> <guesses_per_second>`. Invalid input prints 
 | `crack.c` | The calculation (C) |
 | `Dockerfile` | Multi-stage build: compile in `gcc`, run in a tiny `scratch` image as a non-root user |
 | `Job.yaml`, `Job-bad.yaml`, `CronJob.yaml` | Kubernetes: good Job, failing Job, scheduled Job |
+| `.github/workflows/ci.yml` | Pipeline: `lint`, `build-and-test`, `kubernetes-test`, `publish` |
 | `test.sh` | Tests for the program|
 | `.gitignore` | Ignores build output |
 
@@ -79,3 +80,12 @@ kubectl delete job crack-manual
 ```
 
 A Job cannot be edited after it is created: to change its `args`, delete it and apply it again.
+
+## Level 3 - GitHub Actions
+
+The workflows are already in `.github/workflows/`. Push to `main` and open the **Actions** tab:
+
+1. `lint` - compiles with `-Wall -Wextra -Werror`, checks scripts and Python syntax
+2. `build-and-test` - builds the image, runs `test.sh`, uploads `test-results.txt` as the `build-output` artifact
+3. `kubernetes-test` - starts a kind cluster, the good Job must succeed and the bad Job must fail
+4. `publish` - on `main` only, pushes the image to the GitHub **Packages** section (`ghcr.io`)
