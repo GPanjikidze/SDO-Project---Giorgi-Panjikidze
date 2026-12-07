@@ -73,7 +73,7 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Build and push the image
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/password-crack"
           docker build -t "$IMAGE:1.0" -t "$IMAGE:latest" .
           docker push "$IMAGE:1.0"
           docker push "$IMAGE:latest"
