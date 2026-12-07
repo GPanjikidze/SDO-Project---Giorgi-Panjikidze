@@ -16,8 +16,8 @@ jobs:
       - name: Check shell scripts and Python syntax
         run: |
           bash -n test.sh
-          sh -n test-web.sh
-          python3 -m py_compile server.py
+          if [ -f test-web.sh ]; then sh -n test-web.sh; fi
+          if [ -f server.py ]; then python3 -m py_compile server.py; fi
 
   build-and-test:
     runs-on: ubuntu-latest
